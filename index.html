@@ -277,6 +277,22 @@ details p:not(:last-child){padding-bottom:0} details p+p{margin-top:16px}
  .channel small{font-size:15px}
  .channel+.bottom{margin-top:28px}
 }
+
+.star-story{position:relative;z-index:2}
+.star-story .logo{-webkit-tap-highlight-color:transparent;display:grid;place-items:center;min-height:44px;min-width:44px;border-radius:12px}
+.logo[aria-expanded=true]{transform:rotate(-12deg) scale(1.06)}
+#star-note{position:absolute;top:calc(100% + 15px);left:0;width:min(398px,calc(100vw - 32px));padding:25px 26px;background:white;border-radius:22px;border:1px solid #dfeaf6;box-shadow:0 12px 54px #133e7426;transform-origin:22px top;animation:story-in .18s ease-out}
+#star-note:before{content:"";position:absolute;top:-8px;left:15px;width:14px;height:14px;transform:rotate(45deg);background:white;border:solid #dfeaf6;border-width:1px 0 0 1px}
+#star-note:after{content:"";position:absolute;left:0;bottom:100%;height:17px;width:68px}
+#star-question{font-size:23px;margin:0 26px 13px 0;line-height:1.13}
+#star-note p{font-size:16px;line-height:1.44}
+#star-note p+p{margin-top:13px;color:#006bc7;font-weight:500}
+.story-mark{height:1.12em;vertical-align:-.08em;filter:url(#wordmark-cutout)}
+.star-dismiss{position:absolute;right:5px;top:10px;width:44px;height:44px;font-size:26px;line-height:1;color:#58687a;border-radius:50%}
+.star-dismiss:hover{color:#006bc7;background:#f1f5fb}
+@keyframes story-in{from{opacity:0;transform:translateY(-5px) scale(.97)}}
+@media(max-width:760px){#star-note{width:calc(100vw - 40px);max-width:398px;padding:21px}#star-question{font-size:21px}}
+@media(max-width:410px){#star-note{width:calc(100vw - 32px)}}
 </style>
 
 </head><body id="top">
@@ -288,7 +304,15 @@ details p:not(:last-child){padding-bottom:0} details p+p{margin-top:16px}
   <feColorMatrix values="0 0 0 0 .254902  0 0 0 0 .572549  0 0 0 0 .968627  -1.401099 0 0 1.357143 0"/>
 </filter>
 </defs><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="plane" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 11 21 3q2-.7 1.5 1.7L19 20q-.4 2-2.3.8L10 16q-.9-.6.2-1.7l7.4-7q.6-.8-.4-.3L7 13.7q-.7.4-1.5.1L2 12.7q-2-.7 0-1.7"/></symbol></svg>
-<header class="wrap"><a href="#top" aria-label="В начало" class="logo"><img src="star.svg" alt=""></a>
+<header class="wrap"><div class="star-story">
+<button class="logo" type="button" aria-label="А к чему тут звёздочка?" aria-controls="star-note" aria-expanded="false"><img src="star.svg" alt=""></button>
+<aside id="star-note" hidden aria-labelledby="star-question">
+<button type="button" class="star-dismiss" aria-label="Закрыть подсказку">×</button>
+<h3 id="star-question">А к чему тут звёздочка?</h3>
+<p>Звёздочка была символом <img src="botali.png" alt="botali" class="story-mark">. Мы верили, что всю жизнь решаем задачи со звёздочкой. И самое ценное — научиться решать их без готовой инструкции.</p>
+<p>Теперь это и мой личный знак. Такие задачи мне интереснее всего.</p>
+</aside>
+</div>
 <nav id="nav"><a href="#about">Обо мне</a><a href="#help">С чем прийти</a><a href="#experience">Опыт</a><a href="#events">Выступления</a><a href="#achievements">Достижения</a></nav>
 <a href="#contacts" class="contact">Контакты <svg><use href="#arrow"/></svg></a>
 <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></header>
@@ -381,6 +405,6 @@ details p:not(:last-child){padding-bottom:0} details p+p{margin-top:16px}
 </aside>
 <div class="bottom"><span>Андрей Чумаков · Москва</span><a href="#top">Наверх ↑</a></div></div></footer>
 <dialog aria-label="Подробности"><button class="close" aria-label="Закрыть">×</button><div id="inside"></div></dialog>
-<script src="events.js" defer></script>
+<script src="events.js?v=star1" defer></script>
 <script src="portrait.js" async fetchpriority="low"></script>
 </body></html>

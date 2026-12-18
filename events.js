@@ -61,6 +61,40 @@ function toggle(open){
  nav.classList.toggle('open',open)
  menu.setAttribute('aria-expanded',open)
 }
+const story=$(".star-story")
+if(story){
+const star=story.querySelector('.logo'), note=$('#star-note')
+let pinned=false, hideTimer
+function setStory(open,lock=false){
+ clearTimeout(hideTimer)
+ pinned=open&&lock
+ note.hidden=!open
+ star.setAttribute('aria-expanded',String(open))
+ if(open)toggle(false)
+}
+star.addEventListener('pointerenter',e=>{
+ if(e.pointerType==='mouse'&&!pinned)setStory(true)
+})
+story.addEventListener('pointerenter',()=>clearTimeout(hideTimer))
+story.addEventListener('pointerleave',()=>{
+ if(!pinned)hideTimer=setTimeout(()=>setStory(false),180)
+})
+star.onclick=()=>setStory(!pinned,true)
+function dismissStory(){
+ setStory(false)
+ star.focus({preventScroll:true})
+}
+$('.star-dismiss').onclick=dismissStory
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!note.hidden)dismissStory()
+})
+function outsideStory(e){
+ if(!note.hidden&&!story.contains(e.target))setStory(false)
+}
+document.addEventListener('pointerdown',outsideStory)
+document.addEventListener('focusin',outsideStory)
+window.addEventListener('scroll',()=>{if(!note.hidden)setStory(false)},{passive:true})
+}
 menu.onclick=()=>toggle(!nav.classList.contains('open'))
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
 document.addEventListener('keydown',e=>{
