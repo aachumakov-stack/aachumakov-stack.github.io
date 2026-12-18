@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+ <rect width="1200" height="675" fill="#0077de"/>
+ <g transform="translate(990 268) rotate(39) scale(.98) translate(-256 -274)"><path d="M248.881 548.82L127.645 516.303L206.477 320.617L-5.11268e-07 335.567L4.84547 223.082L199.359 232.521L126.225 34.6172L236.139 -1.41989e-05L290.508 203.813L444.505 84.6127L512.937 174.02L335.158 280.09L511.9 395.283L431.179 491.405L287.698 353.953L248.881 548.82Z" fill="#85cdff"/></g>
+ <g fill="white" font-family="Arial, sans-serif" font-weight="bold">
+ <text x="74" y="106" font-size="26" letter-spacing="3">СТРАТЕГИЧЕСКАЯ СЕССИЯ</text>
+ <g font-size="96" letter-spacing="-2"><text x="70" y="339">Стратегия</text><text x="70" y="440">команды</text></g>
+ <path d="M75 558 Q255 536 455 550 Q255 551 75 567Z" fill="#85cdff"/>
+ </g></svg>
