@@ -64,9 +64,8 @@ function toggle(open){
 const story=$(".star-story")
 if(story){
 const star=story.querySelector('.logo'), note=$('#star-note')
-let pinned=false, hideTimer
+let pinned=false
 function setStory(open,lock=false){
- clearTimeout(hideTimer)
  pinned=open&&lock
  note.hidden=!open
  star.setAttribute('aria-expanded',String(open))
@@ -75,9 +74,8 @@ function setStory(open,lock=false){
 star.addEventListener('pointerenter',e=>{
  if(e.pointerType==='mouse'&&!pinned)setStory(true)
 })
-story.addEventListener('pointerenter',()=>clearTimeout(hideTimer))
-story.addEventListener('pointerleave',()=>{
- if(!pinned)hideTimer=setTimeout(()=>setStory(false),180)
+star.addEventListener('pointerleave',e=>{
+ if(e.pointerType==='mouse'&&!pinned)setStory(false)
 })
 star.onclick=()=>setStory(!pinned,true)
 function dismissStory(){

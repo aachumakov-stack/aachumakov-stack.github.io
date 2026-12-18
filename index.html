@@ -94,7 +94,8 @@ svg{width:1.18em;height:1.18em;fill:none;stroke:currentColor;stroke-width:1.8;st
 header,nav,.contact,.actions,.btn,.bottom,.title,summary{display:flex;align-items:center}
 header{height:98px;justify-content:space-between;position:relative;z-index:4;font-size:16px}
 .logo img{width:44px;display:block}
-.logo:hover{transform:scale(1.1)}
+.logo img{pointer-events:none;transition:transform .22s}
+.logo:hover img{transform:scale(1.1)}
 nav{gap:clamp(18px,2.7vw,42px)}
 nav a{padding:12px 0}
 .contact{gap:8px;padding:11px 19px;border:1px solid #c5cbd3;border-radius:32px;font-weight:500}
@@ -280,7 +281,7 @@ details p:not(:last-child){padding-bottom:0} details p+p{margin-top:16px}
 
 .star-story{position:relative;z-index:2}
 .star-story .logo{-webkit-tap-highlight-color:transparent;display:grid;place-items:center;min-height:44px;min-width:44px;border-radius:12px}
-.logo[aria-expanded=true]{transform:rotate(-12deg) scale(1.06)}
+.logo[aria-expanded=true] img{transform:rotate(-12deg) scale(1.06)}
 #star-note{position:absolute;top:calc(100% + 15px);left:0;width:min(398px,calc(100vw - 32px));padding:25px 26px;background:white;border-radius:22px;border:1px solid #dfeaf6;box-shadow:0 12px 54px #133e7426;transform-origin:22px top;animation:story-in .18s ease-out}
 #star-note:before{content:"";position:absolute;top:-8px;left:15px;width:14px;height:14px;transform:rotate(45deg);background:white;border:solid #dfeaf6;border-width:1px 0 0 1px}
 #star-note:after{content:"";position:absolute;left:0;bottom:100%;height:17px;width:68px}
@@ -405,6 +406,6 @@ details p:not(:last-child){padding-bottom:0} details p+p{margin-top:16px}
 </aside>
 <div class="bottom"><span>Андрей Чумаков · Москва</span><a href="#top">Наверх ↑</a></div></div></footer>
 <dialog aria-label="Подробности"><button class="close" aria-label="Закрыть">×</button><div id="inside"></div></dialog>
-<script src="events.js?v=star1" defer></script>
+<script src="events.js?v=star2" defer></script>
 <script src="portrait.js" async fetchpriority="low"></script>
 </body></html>
